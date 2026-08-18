@@ -1,0 +1,31 @@
+# Qué NO se sube a Vercel.
+#
+# Sin GitHub de por medio, el despliegue empaqueta la carpeta local, así que
+# todo lo que sobre acá se sube de verdad: tarda más y, peor, puede terminar
+# en un contenedor cosas que no tienen por qué salir de esta máquina.
+
+# La base local. Con `DATABASE_DRIVER=postgres` no se usa, y son megas de WASM.
+.pglite/
+
+# Notas del proyecto: no son parte de la aplicación.
+Orbita - Proyecto Juli/
+Sistemas de gestion/
+
+# Artefactos de build y de prueba.
+.next/
+.next-build/
+.next-verify/
+node_modules/
+playwright-report/
+test-results/
+coverage/
+e2e/
+*.tsbuildinfo
+
+# Skills de agentes: herramientas de desarrollo.
+.agents/
+.claude/
+
+# Documentación y scripts que no corren en producción.
+docs/
+01-CORE-PLATAFORMA.md

@@ -1,0 +1,12 @@
+allowBuilds:
+  '@tailwindcss/oxide': true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+
+# Versiones mínimas forzadas en dependencias transitivas.
+# La compuerta `pnpm audit --prod` no admite vulnerabilidades altas ni críticas,
+# y éstas entran por abajo (postcss vía Tailwind y Next; sharp vía Next).
+overrides:
+  postcss: '>=8.5.10'
+  sharp: '>=0.35.3'

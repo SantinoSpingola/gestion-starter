@@ -1,0 +1,29 @@
+node_modules/
+.next/
+out/
+dist/
+.pglite/
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+
+# Build de verificacion, aislado del servidor de desarrollo
+.next-build/
+.next-verify/
+
+# Agent Skills: el contenido se reinstala desde skills-lock.json
+.agents/
+.claude/skills/
+
+.vercel
+.env*
+
+# Vault de Obsidian del equipo. Son notas propias, no codigo del sistema.
+Sistemas de gestion/
+Orbita - Proyecto Juli/

@@ -1,0 +1,11 @@
+{
+  "//": "Config de los scripts de línea de comandos. Idéntica a la del proyecto salvo por un alias: `server-only` corta el proceso fuera de Next.js, y estos scripts SON código de servidor corriendo en Node suelto. El stub es el mismo que usan los tests.",
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "..",
+    "paths": {
+      "@/*": ["./src/*"],
+      "server-only": ["./test/server-only.stub.ts"]
+    }
+  }
+}

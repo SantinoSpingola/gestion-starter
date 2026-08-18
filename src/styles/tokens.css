@@ -1,0 +1,184 @@
+/*
+ * Tokens de diseño del sistema.
+ *
+ * Ningún componente escribe un color a mano: si un valor no está acá, no existe.
+ *
+ * Dos reglas que gobiernan todo lo de abajo:
+ *
+ *  1. El acento es vino en modo claro y dorado en modo oscuro — la paleta de la
+ *     marca — y es el ÚNICO color de esa familia. Por eso se usa sólo en acción
+ *     primaria, estado activo y foco. Si una pantalla se ve toda vino, está mal.
+ *  2. La jerarquía se construye con borde de 1px y diferencia de fondo, no con
+ *     sombras. Las sombras quedan para lo que realmente flota.
+ */
+
+:root {
+  /* ── Neutral: gris con una pizca de calidez (chroma 0.006 en hue 50) ─────── */
+  --neutral-50: oklch(0.985 0.003 60);
+  --neutral-100: oklch(0.968 0.004 60);
+  --neutral-200: oklch(0.929 0.005 55);
+  --neutral-300: oklch(0.871 0.006 55);
+  --neutral-400: oklch(0.708 0.007 50);
+  --neutral-500: oklch(0.556 0.007 50);
+  --neutral-600: oklch(0.446 0.007 45);
+  --neutral-700: oklch(0.371 0.007 45);
+  --neutral-800: oklch(0.274 0.007 40);
+  --neutral-900: oklch(0.211 0.007 40);
+  --neutral-950: oklch(0.152 0.007 40);
+
+  /* ── Acento: vino tinto profundo ──────────────────────────────────────────
+   * Hue 19: el rojo-borgoña de un Malbec, no un rojo semáforo. El dorado vive
+   * aparte, en --gold-*, para los detalles de marca (no para acción ni estado).
+   */
+  --accent-50: oklch(0.966 0.018 19);
+  --accent-100: oklch(0.93 0.038 19);
+  --accent-200: oklch(0.87 0.07 18);
+  --accent-300: oklch(0.78 0.11 18);
+  --accent-400: oklch(0.64 0.15 17);
+  --accent-500: oklch(0.5 0.16 16);
+  --accent-600: oklch(0.4 0.155 15); /* el vino de la marca */
+  --accent-700: oklch(0.335 0.13 15);
+  --accent-800: oklch(0.275 0.1 15);
+  --accent-900: oklch(0.225 0.078 15);
+  --accent-950: oklch(0.16 0.052 15);
+
+  /* ── Dorado: el otro color de la marca. Sólo para detalles — un borde, un
+   * ícono, un realce puntual — nunca para superficies grandes ni texto de
+   * cuerpo: a este chroma, dorado sobre fondo claro pierde legibilidad. ──── */
+  --gold-100: oklch(0.94 0.045 85);
+  --gold-300: oklch(0.85 0.09 84);
+  --gold-500: oklch(0.72 0.125 82);
+  --gold-600: oklch(0.62 0.13 80); /* el dorado de la marca */
+  --gold-700: oklch(0.52 0.115 78);
+
+  /*
+   * ── Semánticos ─────────────────────────────────────────────────────────
+   * Deliberadamente menos saturados que el acento: un badge de estado no puede
+   * gritar más fuerte que el botón de acción primaria.
+   */
+  --success-bg: oklch(0.958 0.028 155);
+  --success-border: oklch(0.855 0.062 155);
+  --success-fg: oklch(0.468 0.098 155);
+
+  --warning-bg: oklch(0.966 0.038 82);
+  --warning-border: oklch(0.868 0.078 82);
+  --warning-fg: oklch(0.492 0.098 62);
+
+  --danger-bg: oklch(0.962 0.028 25);
+  --danger-border: oklch(0.862 0.062 25);
+  --danger-fg: oklch(0.512 0.152 27);
+
+  --info-bg: oklch(0.962 0.024 245);
+  --info-border: oklch(0.862 0.052 245);
+  --info-fg: oklch(0.492 0.098 248);
+
+  /* ── Superficies ────────────────────────────────────────────────────────
+   * El fondo NO es blanco puro. Las superficies van MÁS claras que el fondo:
+   * así hay profundidad sin una sola sombra.
+   */
+  --bg: var(--neutral-50);
+  --surface: oklch(1 0 0);
+  --surface-raised: oklch(1 0 0);
+  --surface-sunken: oklch(0.968 0.003 285);
+  --surface-hover: oklch(0.974 0.003 285);
+  --surface-active: oklch(0.955 0.004 285);
+
+  --border: oklch(0.929 0.004 285);
+  --border-strong: oklch(0.871 0.005 285);
+
+  --fg: oklch(0.211 0.006 285);
+  --fg-muted: oklch(0.446 0.006 285);
+  --fg-subtle: oklch(0.556 0.006 285);
+  --fg-on-accent: oklch(1 0 0);
+
+  --focus-ring: var(--accent-600);
+
+  /* Sólo para lo que flota de verdad: dropdown, popover, modal, toast. */
+  --shadow-popover: 0 1px 2px oklch(0 0 0 / 0.04), 0 4px 12px oklch(0 0 0 / 0.06);
+  --shadow-modal: 0 2px 4px oklch(0 0 0 / 0.04), 0 12px 32px oklch(0 0 0 / 0.1);
+
+  /* ── Forma. Nada de 16px o más: esto es una herramienta, no una landing. ── */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* ── Alturas de control. Un input y un botón al lado miden EXACTAMENTE lo mismo. ── */
+  --control-sm: 28px;
+  --control-md: 32px;
+  --control-lg: 36px;
+
+  /* Fila de tabla: 36px compacta, 44px cómoda. Lo alterna el usuario. */
+  --row-height: 36px;
+
+  /* ── Tipografía ──────────────────────────────────────────────────────────
+   * La base es 13px, no 16px. Es una herramienta densa que se usa 8 horas.
+   */
+  --text-2xs: 10px;
+  --text-2xs--line-height: 14px;
+  --text-xs: 11px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 14px;
+  --text-base--line-height: 22px;
+  --text-lg: 16px;
+  --text-lg--line-height: 24px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 26px;
+  --text-2xl--line-height: 32px;
+
+  /* Transiciones cortas y ease-out. 300ms se siente lento en una herramienta. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration: 130ms;
+}
+
+/*
+ * ── Modo oscuro ────────────────────────────────────────────────────────────
+ * Un oscuro estándar y neutro — nada de #000, nada de gris azulado de
+ * Tailwind, y sin el tinte vino del modo claro: acá lo que da identidad es el
+ * acento, no el fondo. El acento pasa a dorado, que es el color de la marca
+ * que sí funciona sobre superficie oscura; el vino ahí se ve marrón sucio.
+ */
+.dark {
+  --bg: oklch(0.19 0.004 285);
+  --surface: oklch(0.223 0.004 285);
+  --surface-raised: oklch(0.253 0.005 285);
+  --surface-sunken: oklch(0.172 0.004 285);
+  --surface-hover: oklch(0.253 0.005 285);
+  --surface-active: oklch(0.283 0.006 285);
+
+  --border: oklch(1 0 0 / 0.09);
+  --border-strong: oklch(1 0 0 / 0.16);
+
+  --fg: oklch(0.949 0.002 285);
+  --fg-muted: oklch(0.72 0.004 285);
+  --fg-subtle: oklch(0.598 0.005 285);
+  --fg-on-accent: oklch(0.152 0.02 40);
+
+  --accent-600: oklch(0.74 0.125 82);
+  --accent-700: oklch(0.66 0.12 80);
+  --focus-ring: oklch(0.74 0.125 82);
+
+  --gold-600: oklch(0.74 0.125 82);
+  --gold-700: oklch(0.66 0.12 80);
+
+  --success-bg: oklch(0.298 0.042 155);
+  --success-border: oklch(0.398 0.062 155);
+  --success-fg: oklch(0.806 0.088 155);
+
+  --warning-bg: oklch(0.312 0.048 72);
+  --warning-border: oklch(0.412 0.068 72);
+  --warning-fg: oklch(0.836 0.098 82);
+
+  --danger-bg: oklch(0.308 0.058 25);
+  --danger-border: oklch(0.408 0.082 25);
+  --danger-fg: oklch(0.796 0.098 25);
+
+  --info-bg: oklch(0.298 0.042 245);
+  --info-border: oklch(0.398 0.058 245);
+  --info-fg: oklch(0.806 0.078 245);
+
+  --shadow-popover: 0 1px 2px oklch(0 0 0 / 0.3), 0 4px 12px oklch(0 0 0 / 0.35);
+  --shadow-modal: 0 2px 4px oklch(0 0 0 / 0.3), 0 12px 32px oklch(0 0 0 / 0.45);
+}
