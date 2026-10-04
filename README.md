@@ -1,7 +1,7 @@
 # Starter de sistemas de gestión
 
 Base para construir un sistema de gestión multi-tenant con Next.js. Es el core
-extraído de un sistema real que está en producción: todo lo que hay acá se
+extraído de un sistema real que está en producción ([Órbita](https://github.com/SantinoSpingola/orbita-crm)): todo lo que hay acá se
 escribió resolviendo un problema concreto, y lo que era específico de ese
 negocio se sacó.
 
